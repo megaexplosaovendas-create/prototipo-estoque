@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-const  sequelize  = require('./config/db');
+const sequelize = require('./config/db');
 const ProductRoutes = require('./routes/productRoutes');
 
 // 1. Cria a aplicação (SÓ UMA VEZ)
@@ -24,10 +24,10 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 // 5. Iniciar Servidor
 sequelize.sync().then(() => {
     console.log('Banco de dados sincronizado');
-    
+
     const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-        console.log(`✅ Servidor rodando na porta ${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => { // O '0.0.0.0' libera o acesso externo
+        console.log(`✅ Servidor acessível em: http://seu-ip-local:${PORT}`);
     });
 }).catch(err => {
     console.error('Erro ao conectar no banco:', err);
